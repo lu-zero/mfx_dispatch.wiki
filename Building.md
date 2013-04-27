@@ -19,7 +19,7 @@ This set of build systems let you easily build a mingw-w64 one.
 
 ## Building with Cmake
 
-The Cmake version of mfx_dispatch can be found here : github.com/elthariel/mfx_dispatch (until this is merged. If you see CMakeFile.txt files in the source code, it might have been done already)
+The Cmake version of mfx_dispatch can be found [here](github.com/elthariel/mfx_dispatch). (until this is merged. If you see CMakeFile.txt files in the source code, it might have been done already)
 
 `# ln -s sdk /intel/mediasdk/path`
 
