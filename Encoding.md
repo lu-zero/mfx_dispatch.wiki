@@ -1,4 +1,6 @@
-This pages holds a few informations about encoding parameters and the data strcutures associated to it. It might contains a tutorial at some point.
+Encoding with Intel QuickSync / Media SDK Notes.
+
+This pages holds a few informations about encoding parameters and the data structures associated to it. It might contains a tutorial at some point.
 
 Pay attention that this document is a WIP and many fo these informations are just fragments of my memory.
 
