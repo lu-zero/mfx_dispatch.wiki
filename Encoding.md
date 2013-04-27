@@ -8,8 +8,17 @@ Pay attention that this document is a WIP and many fo these informations are jus
 * Allocate and fill all the data structures with encoding parameters
 * Call mfxVideoENCODE_Init, check whether it's happy or not. We'll document a few parameters set that are known to work as a starting point. If ENCODE_Init is happy, you parameters are correct and supported by the underlying implementation.
 * Now you SHOULD call , to obtain a few values that will be usefull later, like the maximum size of one bitstream output buffer. The (yet known) output parameters are listed below.
-* Call MFXVideoENCODE_QueryIOSurf and allocate a pool of mfxFrameSurface1 as large as suggested
-
+* Call MFXVideoENCODE_QueryIOSurf and allocate a pool of mfxFrameSurface1 as large as suggested. Pay attention to alignment. width/height should be multiple of 16 and all the pointer of surface must be aligned on 32 Bytes boundaries.
+* You can now start the encoding loop.
+    * Declare a mfxSyncPoint variable, set it to 0;
+    * Find a frame that is not locked in the pool
+    * Allocate a bitstream structure with a buffer of BufferSizeInKB
+    * Call EncodeAsync with the frame/bitstream/syncpoint pointers
+    * Check the return code and the syncPoint value and act accordingly :
+        * status == MFX_ERR_MORE_DATA -> The encoder justs needs more data before producing bitstream. This is not really an error. Keep feeding it.
+        * status == MFX_ERR_NONE, syncPoint should be now != 0. Perform a SyncOperation on the syncpoint. If you waits 'long enough' and it returns no error, there's data to consume in the bitstream
+        * status not one of the above : You're in trouble, try re-opening the associated devices, Resetting the encoder, etc.
+* Profit !
 
 ## Data structures
 
