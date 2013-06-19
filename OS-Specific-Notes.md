@@ -5,6 +5,7 @@ to debug mysterious conditions.
 
 * QSV does not initialize if run from a remote console (e.g. ssh).
 * Using it through rdp works slightly better.
+* Wine doesn't seem to work even in fallback mode.
 
 ## Linux
 
