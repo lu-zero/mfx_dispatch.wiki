@@ -1,9 +1,11 @@
-You can see the work in progress integration effort on github.com/lu-zero/libav/tree/qsv
+The QSV support through libmfx is landed on the [master](http://git.libav.org/) Libav and the windows nightly builds already support it out of box, if you use windows all you need is to [download](http://builds.libav.org/windows/) the build and install the [MediaSDK](https://software.intel.com/en-us/intel-media-server-studio).
 
 ## Building
-`./configure --enable-qsv --cross-prefix=x86_64-w64-mingw32- --enable-memalign-hack --target-os=mingw32 --arch=x86_64 --extra-libs=-lsupc++`
+`./configure --enable-libmfx --cross-prefix=x86_64-w64-mingw32- --enable-memalign-hack --target-os=mingw32 --arch=x86_64`
 
 ## Running
-Currently only qsv h264 support is implemented
+Currently **hevc**, **h264** and **mpeg2** support is implemented
 
-`./avconv -c:v h264_qsv -i test-file -f null -`
+`./avconv -codecs | grep qsv`
+
+to list them
