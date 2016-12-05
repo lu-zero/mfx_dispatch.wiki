@@ -7,7 +7,7 @@ Building for the host is straightforward, if you need to build for another host 
 # install the mfx_dispatch using the normal **autotools** way.
 autoreconf -i 
 ./configure --host=x86_64-w64-mingw32
-make -j 8
+make -j$(nproc)
 make install DESTDIR=/your/default/sysroot
 # build libav
 ./configure --enable-libmfx --cross-prefix=x86_64-w64-mingw32- --enable-memalign-hack --target-os=mingw32 --arch=x86_64
